@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import List, Optional
 
 from django.db import models
-from ninja import Router, Schema
+from ninja import Router
 from ninja.security import django_auth  # JWT 등을 쓰면 해당 인증 클래스로 교체
 
 from apps.devflow_ai.product.models.product import Product
