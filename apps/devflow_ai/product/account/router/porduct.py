@@ -5,7 +5,7 @@ from django.db import models
 from ninja import Router, Schema
 from ninja.security import django_auth  # JWT 등을 쓰면 해당 인증 클래스로 교체
 
-from apps.devflow_ai.product.models import Product
+from apps.devflow_ai.product.models.product import Product
 from apps.devflow_ai.product.models.product import is_trainee, PointRedemption, UserPass, \
     AttendancePoint, RedeemError
 from apps.devflow_ai.product.schema.schema import ProductOut, FeatureStatusOut, ErrorOut, \
