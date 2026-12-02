@@ -8,7 +8,7 @@ class SlackProductCode(models.Model):
         SIX = 6, "6개월"
         TWELVE = 12, "12개월"
 
-    Product = models.OneToOneField(Product, on_delete=models.CASCADE, related_name='slack_product_codes')
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='slack_product_codes')
     month = models.PositiveSmallIntegerField(choices=Months.choices,validators=[MinValueValidator(1)],
         help_text="이용 기간(개월 수)",
     )
@@ -33,4 +33,4 @@ class SlackProductCode(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.slack_product_code} ({self.months}개월)"
+        return f"{self.slack_product_code} ({self.month}개월)"
