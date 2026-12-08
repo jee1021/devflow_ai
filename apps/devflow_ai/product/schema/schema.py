@@ -1,6 +1,7 @@
 from datetime import datetime
-from typing import List
+from typing import List,Optional, Literal, Any
 
+from django.db.models import Field
 from ninja import Schema
 
 
@@ -60,3 +61,11 @@ class FeatureStatusOut(Schema):
 
 
 # ---------- 상품 ----------
+
+class SlackProductCode(Schema):
+    product: Optional[str]
+    month: Literal["THREE", "SIX", "TWELVE"]
+    slack_product_code: Optional[str] = Any[str]
+
+class AddToCartIn(Schema):
+    quantity: int = Field(1, ge=1, le=99)
