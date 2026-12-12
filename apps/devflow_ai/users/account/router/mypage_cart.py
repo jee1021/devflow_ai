@@ -5,7 +5,7 @@ from ninja import Router, Status
 from ninja.errors import HttpError
 from http import HTTPStatus
 
-
+from apps.devflow_ai.product.models import Product
 from apps.devflow_ai.users.models.mypage_cart import MyPageCart
 from apps.devflow_ai.users.schema.response import CommonError, CommonSuccess
 from apps.devflow_ai.users.schema.schema import MyPageCartOut, CartAddIn
